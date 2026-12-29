@@ -6,7 +6,7 @@ inputs:
     description: Docker Hub username
     required: true
   password:
-    description: Docker Hub password or Personal Access Token with read/write/delete scope
+    description: Docker Hub password, Personal Access Token with read/write/delete scope, or Organization Access Token with Repository Edit scope
     required: true
   repository:
     description: >

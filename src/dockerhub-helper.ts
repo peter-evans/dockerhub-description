@@ -35,7 +35,15 @@ export async function updateRepositoryDescription(
   if (description) {
     body['description'] = description
   }
-  await fetch(`https://hub.docker.com/v2/repositories/${repository}`, {
+  const [namespace, name, ...rest] = repository.split('/').filter(Boolean)
+  if (!name || rest.length) {
+    throw new Error(
+      `Invalid repository '${repository}'. Expected format <namespace>/<name>.`
+    )
+  }
+  // Unlike /v2/repositories, this endpoint accepts organization access tokens
+  const url = `https://hub.docker.com/v2/namespaces/${namespace}/repositories/${name}`
+  await fetch(url, {
     method: 'PATCH',
     body: JSON.stringify(body),
     headers: {
