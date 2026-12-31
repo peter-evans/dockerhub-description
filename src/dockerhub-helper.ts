@@ -35,7 +35,9 @@ export async function updateRepositoryDescription(
   if (description) {
     body['description'] = description
   }
-  await fetch(`https://hub.docker.com/v2/repositories/${repository}`, {
+  const [namespace, name] = repository.split('/')
+  const url = `https://hub.docker.com/v2/namespaces/${namespace}/repositories/${name}`
+  await fetch(url, {
     method: 'PATCH',
     body: JSON.stringify(body),
     headers: {
