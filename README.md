@@ -22,8 +22,8 @@ This is useful if you `docker push` your images to Docker Hub. It provides an ea
 
 | Name | Description | Default |
 | --- | --- | --- |
-| `username` | (**required**) Docker Hub username. If updating a Docker Hub repository belonging to an organization, this user must have `Admin` permissions for the repository. | |
-| `password` | (**required**) Docker Hub password or [Personal Access Token](https://docs.docker.com/docker-hub/access-tokens/) with `read/write/delete` scope. | |
+| `username` | (**required**) Docker Hub username. If updating a Docker Hub repository belonging to an organization, this user must have `Admin` permissions for the repository. If using an Organization Access Token, this must be the organization name. | |
+| `password` | (**required**) Docker Hub password or [Personal Access Token](https://docs.docker.com/docker-hub/access-tokens/) with `read/write/delete` scope. An [Organization Access Token](https://docs.docker.com/security/access-tokens/organization-access-tokens/) with the `Repository Edit` scope for the repository is also supported. | |
 | `repository` | Docker Hub repository in the format `<namespace>/<name>`. | `github.repository` |
 | `short-description` | Docker Hub repository short description. | |
 | `readme-filepath` | Path to the repository readme. | `./README.md` |
